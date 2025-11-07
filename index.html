@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Budget Tracker — With Charts</title>
+
+
+<link rel="stylesheet" href="budgexp.css">
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+
+<section id="login-screen" class="screen active">
+  <div class="auth-wrapper">
+    <form id="login-form" class="auth-card">
+      <h2>Login</h2>
+
+      <label>Username</label>
+      <input id="login-username" type="text" required />
+
+      <label>Password</label>
+      <input id="login-password" type="password" required />
+
+      <button class="btn primary">Login</button>
+
+      <div class="switch-link" id="to-register">Create an account</div>
+    </form>
+  </div>
+</section>
+
+
+<section id="register-screen" class="screen">
+  <div class="auth-wrapper">
+    <form id="register-form" class="auth-card">
+      <h2>Create Account</h2>
+
+      <label>Username</label>
+      <input id="reg-username" type="text" required />
+
+      <label>Password</label>
+      <input id="reg-password" type="password" required />
+
+      <label>Confirm Password</label>
+      <input id="reg-password2" type="password" required />
+
+      <button class="btn primary">Register</button>
+
+      <div class="switch-link" id="to-login">Back to login</div>
+    </form>
+  </div>
+</section>
+
+
+<section id="dashboard-screen" class="screen">
+  <div class="dashboard">
+
+    <div class="header-row">
+      <h1 class="title">Budget Expense Tracker</h1>
+      <button class="btn danger small" id="logout-btn">Logout</button>
+    </div>
+
+    <div class="grid">
+
+    
+      <div class="card col-4">
+        <h3>Monthly Salary</h3>
+        <input id="salary-input" type="number" placeholder="e.g. 3500">
+        <button class="btn primary" id="save-salary">Save Salary</button>
+      </div>
+
+    
+      <div class="card col-8">
+        <h3>Add Expense</h3>
+        <div class="grid">
+          <div class="col-4"><input id="exp-amount" type="number" placeholder="Amount"></div>
+          <div class="col-4"><select id="exp-category"></select></div>
+          <div class="col-4"><input id="exp-month" type="month"></div>
+        </div>
+        <button class="btn primary" id="add-expense">Add Expense</button>
+      </div>
+
+   
+      <div class="card col-6">
+        <h3>Categories & Budgets</h3>
+        <div id="categories-container"></div>
+        <button class="btn primary" id="add-category">+ Add Category</button>
+      </div>
+
+    
+      <div class="card col-6">
+        <h3>All Expenses</h3>
+        <table>
+          <thead>
+            <tr><th>Amount</th><th>Category</th><th>Month</th><th>Delete</th></tr>
+          </thead>
+          <tbody id="expense-table"></tbody>
+        </table>
+      </div>
+
+    
+      <div class="card col-6">
+        <h3>Expense Distribution (Pie Chart)</h3>
+        <canvas id="pieChart"></canvas>
+      </div>
+
+    
+      <div class="card col-6">
+        <h3>Budget vs Expense (Bar Chart)</h3>
+        <select id="bar-month"></select>
+        <canvas id="barChart"></canvas>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
